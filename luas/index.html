@@ -39,7 +39,7 @@
           <input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off" />
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
+        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
         <p class="docs-no-results" hidden role="status">No matching pages. Try a different search.</p>
       </div>
     </aside>
@@ -301,6 +301,66 @@ plugin:Notify(table.concat(sections, &quot;, &quot;))
 })
 </code></pre>
 <p><strong>Name</strong> is the text on the button. <strong>Callback</strong> is the function to run. Button callbacks run when clicked.</p></article>
+<article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
+<p>This complete example adds a toggle and color picker in <strong>Misc &gt; Server</strong>. Turn the toggle on, click its color swatch, choose a color, and press <strong>Apply</strong> to see a notification.</p>
+<pre><code class="language-lua">local plugin = ...
+local server = plugin:Section(&quot;Misc&quot;, &quot;Server&quot;)
+local enabled = false
+local selectedColor = Color3.fromRGB(120, 180, 255)
+local selectedOpacity = 1
+
+local toggle = server:Toggle({
+    Name = &quot;Color Example&quot;,
+    Default = false,
+    Callback = function(value)
+        enabled = value
+    end,
+})
+
+toggle:Colorpicker({
+    Default = selectedColor,
+    Callback = function(color, opacity)
+        selectedColor = color
+        selectedOpacity = opacity
+        if enabled then
+            plugin:Notify(string.format(&quot;RGB: %d, %d, %d | Opacity: %d%%&quot;,
+                math.round(color.R * 255),
+                math.round(color.G * 255),
+                math.round(color.B * 255),
+                math.round(opacity * 100)))
+        end
+    end,
+}):SetColorpickerTitles(&quot;Example Color&quot;)
+</code></pre>
+<div class="docs-table"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Default</td><td>Starting color. Use Color3.fromRGB(red, green, blue), with values from 0 to 255. Defaults to white if omitted.</td></tr><tr><td>Callback</td><td>Receives the selected Color3 and opacity as two arguments when the selection changes.</td></tr><tr><td>Flag</td><td>Optional picker identifier. Use a globally unique name, such as my_addon_color. Picker flags do not receive the automatic filename prefix used by toggle flags.</td></tr></tbody></table></div>
+<p>Initialize your stored color and opacity to the same starting values as the picker. Do not depend on its callback running when the file first loads. Use the stored values in your feature code; the picker itself only selects a color.</p>
+<p>For a starting color with opacity, set <code>Default = {120, 180, 255, 128}</code>. The four numbers are red, green, blue and opacity, all from 0 to 255. An opacity of 0 is fully transparent, 128 is about half visible, and 255 is fully opaque. The callback converts opacity to a number from 0 to 1. It reports opacity, so if an object expects transparency instead, use <code>1 - opacity</code>.</p>
+<h3>Two pickers on one toggle</h3>
+<p>Call <code>Colorpicker</code> twice on the same toggle to add two swatches. Two is the maximum supported per toggle. This separate example creates start and end color pickers.</p>
+<pre><code class="language-lua">local plugin = ...
+local server = plugin:Section(&quot;Misc&quot;, &quot;Server&quot;)
+local startColor = Color3.fromRGB(120, 180, 255)
+local endColor = Color3.fromRGB(255, 120, 180)
+
+local gradient = server:Toggle({
+    Name = &quot;Gradient Example&quot;,
+    Default = false,
+})
+
+gradient:Colorpicker({
+    Default = startColor,
+    Callback = function(color, opacity)
+        startColor = color
+    end,
+}):Colorpicker({
+    Default = endColor,
+    Callback = function(color, opacity)
+        endColor = color
+    end,
+}):SetStartEndColorpickers()
+</code></pre>
+<p><code>SetStartEndColorpickers()</code> labels the popups Start Color and End Color and places their swatches in that order from left to right. For custom popup titles, use <code>toggle:SetColorpickerTitles(&quot;First Color&quot;, &quot;Second Color&quot;)</code>, or pass just one title for a single picker.</p>
+<p>A color picker can share its toggle with a foldout arrow. Color pickers and keybinds use the same extra control slot, so do not attach both to the same toggle.</p></article>
 <article class="docs-chapter" id="foldout-arrows" data-title="Foldout arrows"><h2>Foldout arrows</h2><p>Use <code>toggle:Fold(...)</code> to add the little expand/collapse arrow used by Watermark and World visuals. Clicking the arrow shows or hides the controls underneath the toggle.</p>
 <p>Create the parent toggle first, then its child controls in the same section. Call <code>Fold</code> while your Lua is loading, before it returns.</p>
 <p>This complete example adds a toggle with a slider and dropdown under its arrow in <strong>Misc &gt; Server</strong>.</p>
