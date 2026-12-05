@@ -1,3 +1,10 @@
+// Normalize explicit index filenames on the published site.
+(function () {
+  if (/^\/(?:media\/|luas\/|terms\/|purchase\/)?index\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.slice(0, -'index.html'.length) + location.search + location.hash);
+  }
+})();
+
 // aurahook v2 — shared behaviour: nav state, scroll reveals, payment dialog.
 
 (function () {
