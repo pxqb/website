@@ -10,20 +10,20 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0f0f0f" />
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png" />
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/luas.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="luas.css" />
 </head>
 <body class="docs-body">
   <a class="docs-skip" href="#docs-content">Skip to documentation</a>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="/">aurahook</a>
+      <a class="brand" href="index.html">aurahook</a>
       <nav class="nav-links">
-        <a href="/media/">Media</a>
-        <a href="/terms/">Terms</a>
-        <a class="is-active" aria-current="page" href="/luas/">Luas</a>
+        <a href="media.html">Media</a>
+        <a href="terms.html">Terms</a>
+        <a class="is-active" aria-current="page" href="luas.html">Luas</a>
       </nav>
-      <a class="nav-cta" href="/purchase/">Purchase</a>
+      <a class="nav-cta" href="purchase.html">Purchase</a>
     </div>
   </header>
   <div class="docs-heading wrap fade-in">
@@ -39,7 +39,7 @@
           <input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off" />
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
+        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
         <p class="docs-no-results" hidden role="status">No matching pages. Try a different search.</p>
       </div>
     </aside>
@@ -301,6 +301,59 @@ plugin:Notify(table.concat(sections, &quot;, &quot;))
 })
 </code></pre>
 <p><strong>Name</strong> is the text on the button. <strong>Callback</strong> is the function to run. Button callbacks run when clicked.</p></article>
+<article class="docs-chapter" id="foldout-arrows" data-title="Foldout arrows"><h2>Foldout arrows</h2><p>Use <code>toggle:Fold(...)</code> to add the little expand/collapse arrow used by Watermark and World visuals. Clicking the arrow shows or hides the controls underneath the toggle.</p>
+<p>Create the parent toggle first, then its child controls in the same section. Call <code>Fold</code> while your Lua is loading, before it returns.</p>
+<p>This complete example adds a toggle with a slider and dropdown under its arrow in <strong>Misc &gt; Server</strong>.</p>
+<pre><code class="language-lua">local plugin = ...
+local server = plugin:Section(&quot;Misc&quot;, &quot;Server&quot;)
+local enabled = false
+local amount = 25
+local mode = &quot;Normal&quot;
+
+local toggle = server:Toggle({
+    Name = &quot;My Feature&quot;,
+    Flag = &quot;my_feature&quot;,
+    Default = false,
+    Callback = function(value)
+        enabled = value
+    end,
+})
+
+local amountSlider = server:Slider({
+    Name = &quot;Amount&quot;,
+    Flag = &quot;feature_amount&quot;,
+    Min = 0,
+    Max = 100,
+    Default = amount,
+    Decimals = 1,
+    Callback = function(value)
+        amount = value
+    end,
+})
+
+local modeDropdown = server:Dropdown({
+    Name = &quot;Mode&quot;,
+    Flag = &quot;feature_mode&quot;,
+    Items = {&quot;Normal&quot;, &quot;Smooth&quot;},
+    Default = mode,
+    Callback = function(value)
+        mode = value
+    end,
+})
+
+toggle:Fold(amountSlider, modeDropdown)
+
+server:Button({
+    Name = &quot;Show My Settings&quot;,
+    Callback = function()
+        plugin:Notify(string.format(&quot;Enabled: %s | Amount: %d | Mode: %s&quot;,
+            tostring(enabled), amount, mode))
+    end,
+})
+</code></pre>
+<p><code>toggle:Fold(amountSlider, modeDropdown)</code> attaches both controls to the toggle&#x27;s arrow. You can pass more child controls, separated by commas. Put them directly after the parent toggle, in the order you want them displayed. The example&#x27;s button is outside the foldout, so it stays visible.</p>
+<p>Foldouts start closed. The arrow works separately from the toggle: turning the toggle on does not open the arrow, and closing the arrow does not turn anything off or reset the child values. Hidden controls still keep their values and callbacks. Use the parent toggle&#x27;s value in your feature code to decide whether the feature runs.</p>
+<p>Expanding or collapsing a foldout updates the section&#x27;s scrolling. Unloading the Lua removes the parent and its children automatically. Use one level of foldouts; nested foldouts are not currently supported by the visibility logic.</p></article>
 <article class="docs-chapter" id="changing-a-control-in-code" data-title="Changing a control in code"><h2>Changing a control in code</h2><p>Keep the control returned by Toggle, Slider, or Dropdown. Call <code>SetValue</code> to change it, or <code>SetVisibility</code> to show or hide it.</p>
 <pre><code class="language-lua">local toggle = section:Toggle({
     Name = &quot;My Toggle&quot;,
@@ -410,7 +463,7 @@ end
 </tr>
 <tr>
 <td>Control missing</td>
-<td>Open its parent tab and section. Scroll inside a section that already contains many controls.</td>
+<td>Open its parent tab and section. Expand its parent toggle&#x27;s arrow if it belongs to a foldout. Scroll inside a section that already contains many controls.</td>
 </tr>
 <tr>
 <td>Old code still runs</td>
@@ -429,13 +482,13 @@ end
     <div class="wrap">
       <span>&copy; 2026 aurahook. All rights reserved.</span>
       <span class="footer-links">
-        <a href="/luas/">Luas</a>
+        <a href="luas.html">Luas</a>
         <a href="https://discord.gg/wsaaCxJf4C" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="/terms/">Terms of Service</a>
+        <a href="terms.html">Terms of Service</a>
       </span>
     </div>
   </footer>
-  <script src="/script.js" defer></script>
-  <script src="/luas.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="luas.js" defer></script>
 </body>
 </html>
