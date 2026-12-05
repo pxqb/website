@@ -1,245 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="aurahook">
-    <meta property="og:description" content="aurahook">
-    <meta property="og:type" content="website">
-    <meta name="theme-color" content="#20dfaf">
-    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png">
-    <link rel="shortcut icon" type="image/png" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png">
-    <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png">
-    <title>aurahook</title>
-    <style>
-        html,
-        body {
-            background: rgba(10, 10, 10, 0.9);
-            overflow: hidden;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
-        .ctr {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            width: 100vw;
-            position: fixed;
-            top: 0;
-            left: 0;
-        }
-
-        .bg {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            display: flex;
-            flex-direction: column;
-            min-width: 213px;
-            min-height: 135px;
-            width: max-content;
-            height: auto;
-            background: rgba(10, 10, 10, 0.9);
-            color: white;
-            z-index: 999999999;
-            border: 1px solid #050505;
-            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAlSURBVChTYxAREfnPw8PzHxeNogCGkfnEmQDDyDph/IF3A89/ABQxTIGh/maWAAAAAElFTkSuQmCC') repeat;
-            font-family: 'Verdana', sans-serif !important;
-            font-size: 13px !important;
-            color: #cccccc;
-        }
-
-        .border-light {
-            border: 1px solid #3c3c3c;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .border-dark {
-            border: 3px solid #282828;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .border-inside {
-            border: 1px solid #3c3c3c;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .rainbow-container {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            height: 3px;
-        }
-
-        .rainbow-1,
-        .rainbow-2 {
-            height: 1px;
-            width: 100%;
-            background-size: 200% 100%;
-            animation: shimmer 2s linear infinite;
-        }
-
-        .rainbow-1 {
-            background-image: linear-gradient(
-                to right,
-                #38b0da,
-                #cb46cd,
-                #cce335,
-                #cb46cd,
-                #38b0da
-            );
-        }
-
-        .rainbow-2 {
-            background-image: linear-gradient(
-                to right,
-                #1d5e74,
-                #6c256d,
-                #6d791c,
-                #6c256d,
-                #1d5e74
-            );
-            animation-delay: 1s;
-        }
-
-        .rainbow-3 {
-            height: 1px;
-            width: 100%;
-            background: #090909;
-        }
-
-        @keyframes shimmer {
-            0% {
-                background-position: -100% 50%;
-            }
-            100% {
-                background-position: 100% 50%;
-            }
-        }
-
-        .bg .items *,
-        .item,
-        .body {
-            font-family: 'Verdana', sans-serif !important;
-            letter-spacing: normal !important;
-            font-size: 13px !important;
-            color: #cccccc;
-            font-weight: 500;
-            text-shadow: 1px 1px 0px #050505;
-        }
-
-        .body {
-            padding: 8px;
-        }
-
-        .ctrd {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .items {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .container {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .inside {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: center;
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            margin-top: 12px;
-        }
-
-        .title {
-            font-weight: bold !important;
-            text-align: center;
-            user-select: none;
-        }
-
-        .button {
-            border: 1px solid #323232;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 165px;
-            height: 22px;
-            padding-bottom: 3px;
-            margin-bottom: 8px;
-            background: linear-gradient(0deg, #191919, #232323);
-            outline: none;
-            font-weight: 700;
-            text-decoration: none;
-            color: #cccccc;
-            box-sizing: border-box;
-            cursor: pointer;
-            user-select: none;
-            transition: background 0.1s;
-        }
-
-        .button:hover {
-            background: linear-gradient(0deg, #232323, #343434);
-        }
-
-        .button:active {
-            background: linear-gradient(0deg, #232323, #191919);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aurahook</title>
+  <meta name="description" content="Aurahook for Phantom Forces and Project Delta, with Lua extensions and a customizable interface." />
+  <meta property="og:title" content="aurahook" />
+  <meta property="og:description" content="A script hub aimed at giving you the cleanest scripting experience." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png" />
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div id="main-content">
-        <div class="ctr">
-            <div class="bg">
-                <div class="items">
-                    <div class="border-light">
-                        <div class="border-dark">
-                            <div class="border-inside">
-                                <div class="container">
-                                    <div class="rainbow-container">
-                                        <div class="rainbow-1"></div>
-                                        <div class="rainbow-2"></div>
-                                        <div class="rainbow-3"></div>
-                                    </div>
-                                    <div id="inside" class="inside">
-                                        <div id="body" class="body ctrd">
-                                            <span class="title">aurahook</span>
-                                            <div class="links">
-                                                <a href="/purchase" id="buy-btn" class="button">buy</a>
-                                                <a href="/media" class="button">media</a>
-                                                <a href="https://discord.gg/wsaaCxJf4C" target="_blank" rel="noopener noreferrer" class="button">discord</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">aurahook</a>
+      <nav class="nav-links">
+        <a href="media.html">Media</a>
+        <a href="terms.html">Terms</a>
+        <a href="luas.html">Luas</a>
+      </nav>
+      <a class="nav-cta" href="purchase.html">Purchase</a>
     </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="fade-in">aurahook</h1>
+        <p class="fade-in fade-in-delay-1">Aurahook, the best Phantom Forces and Project Delta script, period.</p>
+        <div class="hero-buttons fade-in fade-in-delay-2">
+          <a class="button primary" href="purchase.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Purchase
+          </a>
+          <a class="button" href="media.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8 6 4-6 4Z"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg>
+            Media
+          </a>
+          <a class="button" href="https://discord.gg/wsaaCxJf4C" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            Discord
+          </a>
+        </div>
+
+        <section class="stats reveal">
+          <div class="wrap reveal-group">
+            <div class="stat">
+              <span class="stat-value">99.99%</span>
+              <span class="stat-label">Uptime</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">0</span>
+              <span class="stat-label">Detections</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value stat-value-support">24<span class="stat-slash">/</span>7</span>
+              <span class="stat-label">Developer Support</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="hero-shot fade-in fade-in-delay-3">
+        <div class="window">
+          <img src="assets/hero.png" alt="aurahook menu showing aimbot and triggerbot settings" width="499" height="601" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>As simple as it gets</h2>
+        <p>A clean interface you can figure out in seconds.</p>
+      </div>
+
+      <article class="feature reveal">
+        <div class="feature-text">
+          <h3>Build your own features</h3>
+          <p>Feel like we&#39;re missing an important feature? With our <a class="lua-library-link" href="/luas">Lua library</a>, you can easily make your own!</p>
+          <ul>
+            <li>Add toggles, sliders, dropdowns and buttons</li>
+            <li>Put controls directly in existing tabs and sections</li>
+            <li>Load and unload your Luas from Settings</li>
+            <li>Use AutoExec to load your Luas automatically</li>
+          </ul>
+        </div>
+        <div class="window code-view" aria-label="Example Lua that adds a toggle to the Server section">
+          <div class="code-scroll">
+            <div class="line"><span class="ln">1</span><span class="code"><span class="tk-kw">local</span> <span class="tk-id">plugin</span> = ...</span></div>
+            <div class="line"><span class="ln">2</span><span class="code"><span class="tk-kw">local</span> <span class="tk-id">server</span> = <span class="tk-id">plugin</span>:<span class="tk-fn">Section</span>(<span class="tk-st">&quot;Misc&quot;</span>, <span class="tk-st">&quot;Server&quot;</span>)</span></div>
+            <div class="line"><span class="ln">3</span><span class="code"></span></div>
+            <div class="line"><span class="ln">4</span><span class="code"><span class="tk-id">server</span>:<span class="tk-fn">Toggle</span>({</span></div>
+            <div class="line"><span class="ln">5</span><span class="code">    <span class="tk-id">Name</span> = <span class="tk-st">&quot;My Toggle&quot;</span>,</span></div>
+            <div class="line"><span class="ln">6</span><span class="code">    <span class="tk-id">Default</span> = <span class="tk-kw">false</span>,</span></div>
+            <div class="line"><span class="ln">7</span><span class="code">    <span class="tk-id">Callback</span> = <span class="tk-kw">function</span>(<span class="tk-id">enabled</span>)</span></div>
+            <div class="line"><span class="ln">8</span><span class="code">        <span class="tk-kw">if</span> <span class="tk-id">enabled</span> <span class="tk-kw">then</span></span></div>
+            <div class="line"><span class="ln">9</span><span class="code">            <span class="tk-id">plugin</span>:<span class="tk-fn">Notify</span>(<span class="tk-st">&quot;My Toggle is on&quot;</span>)</span></div>
+            <div class="line"><span class="ln">10</span><span class="code">        <span class="tk-kw">else</span></span></div>
+            <div class="line"><span class="ln">11</span><span class="code">            <span class="tk-id">plugin</span>:<span class="tk-fn">Notify</span>(<span class="tk-st">&quot;My Toggle is off&quot;</span>)</span></div>
+            <div class="line"><span class="ln">12</span><span class="code">        <span class="tk-kw">end</span></span></div>
+            <div class="line"><span class="ln">13</span><span class="code">    <span class="tk-kw">end</span>,</span></div>
+            <div class="line"><span class="ln">14</span><span class="code">})</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap reveal">
+      <h2>Questions</h2>
+      <details>
+        <summary>How do I buy aurahook?</summary>
+        <p>Licenses are sold by our vendors. <a href="purchase.html">Pick a payment method</a> from the list, and you will receive a license you can use to sign up.</p>
+      </details>
+      <details>
+        <summary>How do I redeem my license?</summary>
+        <p>To use your key, join the <a href="https://discord.gg/wsaaCxJf4C" target="_blank" rel="noopener noreferrer">Discord</a> and go to the "panel" channel, Press "Redeem Key" and paste the key in. If you have any questions, feel free to open a ticket.</p>
+      </details>
+      <details>
+        <summary>What executors are supported?</summary>
+        <p>Aurahook was built from the ground up on Potassium, but we also offer support for Synapse Z, Volt, Lucid, Lynx, Real, and Madium. (In order from most recommended to least.)</p>
+      </details>
+      <details>
+        <summary>Does it keep up with game updates?</summary>
+        <p>Yes. Every new game version gets a matching aurahook update.</p>
+      </details>
+      <details>
+        <summary>Can I get a refund?</summary>
+        <p>Refunds are handled by the vendor you bought from, since the purchase is between you and them. See the <a href="terms.html">Terms of Service</a> for more details.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>&copy; 2026 aurahook. All rights reserved.</span>
+      <span class="footer-links">
+        <a href="luas.html">Luas</a>
+        <a href="https://discord.gg/wsaaCxJf4C" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="terms.html">Terms of Service</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
