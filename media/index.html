@@ -1,13 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aurahook</title>
-  <link rel="canonical" href="../media.html">
-  <meta http-equiv="refresh" content="0; url=../media.html">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aurahook / media</title>
+  <link rel="canonical" href="https://aurahook.xyz/media/" />
+  <meta name="description" content="Videos and previews from aurahook." />
+  <meta property="og:title" content="aurahook / media" />
+  <meta property="og:description" content="Videos and previews from aurahook." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png" />
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/pxqb/website@main/aurahook-icon-4096.png" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
-  <p><a href="../media.html">Continue to media</a></p>
+<body class="media-page">
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">aurahook</a>
+      <nav class="nav-links">
+        <a class="is-active" href="/media/">Media</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/luas/">Luas</a>
+      </nav>
+      <a class="nav-cta" href="/purchase.html">Purchase</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1 class="fade-in">Media</h1>
+    <p class="fade-in fade-in-delay-1">Showcases and previews. Pick a video to watch it here.</p>
+  </section>
+
+  <section class="media">
+    <div class="wrap">
+      <div class="media-grid reveal-group" id="video-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>&copy; 2026 aurahook. All rights reserved.</span>
+      <span class="footer-links">
+        <a href="/luas/">Luas</a>
+        <a href="https://discord.gg/wsaaCxJf4C" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="/terms.html">Terms of Service</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Add your videos here, newest first: { id: "youtube id", title: "...", note: "..." }
+    var VIDEOS = [
+      {
+            "id": "qXc9XF4GdWw",
+            "title": "Video 35"
+      },
+      {
+            "id": "fQB7iNmpFJ0",
+            "title": "Video 34"
+      },
+      {
+            "id": "nQx3KcEOpZI",
+            "title": "Video 33"
+      },
+      {
+            "id": "70ybURr2s9I",
+            "title": "Video 31"
+      },
+      {
+            "id": "ryM7rB65Goo",
+            "title": "Video 32"
+      },
+      {
+            "id": "NfR9NHnt5LI",
+            "title": "Video 01"
+      },
+      {
+            "id": "RlWOSnuJjmU",
+            "title": "Video 02"
+      },
+      {
+            "id": "DdVUkDLLdYY",
+            "title": "Video 03"
+      },
+      {
+            "id": "8VlZArj22Rg",
+            "title": "Video 05"
+      },
+      {
+            "id": "6JLY59StqHI",
+            "title": "Video 06"
+      },
+      {
+            "id": "M7hMuKRGQL8",
+            "title": "Video 07"
+      },
+      {
+            "id": "WPIaPea_jUE",
+            "title": "Video 08"
+      },
+      {
+            "id": "CipKJck32co",
+            "title": "Video 09"
+      },
+      {
+            "id": "Q9XFR3i2S5E",
+            "title": "Video 10"
+      },
+      {
+            "id": "Ac8Zp3brMbE",
+            "title": "Video 11"
+      },
+      {
+            "id": "RDhxgghHHwM",
+            "title": "Video 13"
+      },
+      {
+            "id": "uaDhLUJhniE",
+            "title": "Video 14"
+      },
+      {
+            "id": "QmxTlOEBTQM",
+            "title": "Video 15"
+      },
+      {
+            "id": "HoVLF3tnwA8",
+            "title": "Video 16"
+      },
+      {
+            "id": "m2BE6mJs98k",
+            "title": "Video 17"
+      },
+      {
+            "id": "7Mg1t_SKXvY",
+            "title": "Video 18"
+      },
+      {
+            "id": "dboKFl4hweI",
+            "title": "Video 19"
+      },
+      {
+            "id": "wf7nl2BVxpc",
+            "title": "Video 20"
+      },
+      {
+            "id": "s6DA6TgEEQw",
+            "title": "Video 21"
+      },
+      {
+            "id": "-7jTibKimCc",
+            "title": "Video 22"
+      },
+      {
+            "id": "Q6Ol9j_IeDw",
+            "title": "Video 23"
+      },
+      {
+            "id": "cJ2IBdWVvdI",
+            "title": "Video 24"
+      },
+      {
+            "id": "DvL2iFvLjn4",
+            "title": "Video 25"
+      },
+      {
+            "id": "G-6cL_l6BcA",
+            "title": "Video 26"
+      },
+      {
+            "id": "wm_WSvrv_lc",
+            "title": "Video 27"
+      },
+      {
+            "id": "rte1kCDL8g8",
+            "title": "Video 28"
+      },
+      {
+            "id": "Jm3tTJwhSBs",
+            "title": "Video 29"
+      },
+      {
+            "id": "gJsjRmYk-QM",
+            "title": "Video 30"
+      }
+];
+
+    (function () {
+      var grid = document.getElementById('video-grid');
+      if (!grid) return;
+
+      if (!VIDEOS.length) {
+        var empty = document.createElement('p');
+        empty.className = 'media-empty';
+        empty.textContent = 'No videos yet.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      VIDEOS.forEach(function (video) {
+        var card = document.createElement('article');
+        card.className = 'video-tile';
+        var media = document.createElement('div');
+        media.className = 'video-player';
+        var play = document.createElement('button');
+        play.type = 'button';
+        play.className = 'video-play';
+        play.setAttribute('aria-label', 'Play ' + video.title);
+        var image = document.createElement('img');
+        image.src = 'https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg';
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.width = 480;
+        image.height = 360;
+        var symbol = document.createElement('span');
+        symbol.className = 'video-play-symbol';
+        symbol.setAttribute('aria-hidden', 'true');
+        play.append(image, symbol);
+        play.addEventListener('click', function () {
+          var frame = document.createElement('iframe');
+          frame.src = 'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1&rel=0';
+          frame.title = video.title + ' / aurahook';
+          frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          frame.allowFullscreen = true;
+          frame.referrerPolicy = 'strict-origin-when-cross-origin';
+          media.replaceChildren(frame);
+          frame.focus();
+        }, { once: true });
+        media.appendChild(play);
+        card.appendChild(media);
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+  <script src="/script.js" defer></script>
 </body>
 </html>
