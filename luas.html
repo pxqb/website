@@ -191,6 +191,7 @@ plugin:Notify(table.concat(sections, &quot;, &quot;))
 </code></pre>
 <p>If you enter a name that does not exist, the file shows an Execution Error with the missing tab or section name.</p></article>
 <article class="docs-chapter" id="toggle" data-title="Toggle"><h2>Toggle</h2><p>Adds an on/off switch.</p>
+<p>For a keyboard or mouse bind beside a toggle, see <a href="#keybinds">Keybinds</a>. A toggle can have a keybind or color pickers in its extra-control slot, so use separate toggles if you need both.</p>
 <pre><code class="language-lua">local toggle = section:Toggle({
     Name = &quot;My Toggle&quot;,
     Flag = &quot;my_toggle&quot;,
@@ -424,7 +425,7 @@ end)
 })
 </code></pre>
 <p><strong>Name</strong> is the text on the button. <strong>Callback</strong> is the function to run. Button callbacks run when clicked.</p></article>
-<article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>For a keyboard or mouse bind beside a toggle, see <a href="#keybinds">Keybinds</a>. A toggle can have a keybind or color pickers in its extra-control slot, so use separate toggles if you need both.</p><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
+<article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
 <p>This complete example adds a toggle and color picker in <strong>Misc &gt; Server</strong>. Turn the toggle on, click its color swatch, choose a color, and press <strong>Apply</strong> to see a notification.</p>
 <pre><code class="language-lua">local plugin = ...
 local server = plugin:Section(&quot;Misc&quot;, &quot;Server&quot;)
