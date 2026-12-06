@@ -73,57 +73,6 @@ server:Toggle({
 <article class="docs-chapter" id="choosing-a-section" data-title="Choosing a section"><h2>Choosing a section</h2><pre><code class="language-lua">local section = plugin:Section(&quot;Tab&quot;, &quot;Section&quot;)
 </code></pre>
 <p>Use this method to add controls to a built-in tab. <strong>Tab</strong> is the existing tab name and <strong>Section</strong> is its existing section name. Both are strings in quotes. To create a separate tab for your features, see <a href="#creating-a-tab">Tabs</a>.</p>
-<p>Common choices include these.</p>
-<div class="docs-table"><table>
-<thead>
-<tr>
-<th>Tab</th>
-<th>Section</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Misc</td>
-<td>Server</td>
-</tr>
-<tr>
-<td>Misc</td>
-<td>Movement</td>
-</tr>
-<tr>
-<td>Misc</td>
-<td>Weapon Mods</td>
-</tr>
-<tr>
-<td>Misc</td>
-<td>Sounds</td>
-</tr>
-<tr>
-<td>Misc</td>
-<td>Chat</td>
-</tr>
-<tr>
-<td>Visuals</td>
-<td>World</td>
-</tr>
-<tr>
-<td>Visuals</td>
-<td>Enemy</td>
-</tr>
-<tr>
-<td>Visuals</td>
-<td>ESP Settings</td>
-</tr>
-<tr>
-<td>Rage</td>
-<td>Ragebot</td>
-</tr>
-<tr>
-<td>Rage</td>
-<td>Anti Aim</td>
-</tr>
-</tbody>
-</table></div>
 <p>For example, this puts a control in Movement.</p>
 <pre><code class="language-lua">local movement = plugin:Section(&quot;Misc&quot;, &quot;Movement&quot;)
 
