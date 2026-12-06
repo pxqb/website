@@ -39,7 +39,7 @@
           <input id="docs-search" type="search" placeholder="Search docs" autocomplete="off" />
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#keybinds" data-doc-link>Keybinds</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#creating-a-tab" data-doc-link>Tabs</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div></nav>
+        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#keybinds" data-doc-link>Keybinds</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#creating-a-tab" data-doc-link>Tabs</a><a href="#sections" data-doc-link>Sections</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div></nav>
         <p class="docs-no-results" hidden role="status">No matching pages. Try a different search.</p>
       </div>
     </aside>
@@ -72,7 +72,7 @@ server:Toggle({
 <p>Control value callbacks also run once when your file finishes loading. That applies the starting value to your code. <a href="#keybinds">Keybind active-state callbacks</a> run when their state changes.</p></article>
 <article class="docs-chapter" id="choosing-a-section" data-title="Choosing a section"><h2>Choosing a section</h2><pre><code class="language-lua">local section = plugin:Section(&quot;Tab&quot;, &quot;Section&quot;)
 </code></pre>
-<p>Use this method to add controls to a built-in tab. <strong>Tab</strong> is the existing tab name and <strong>Section</strong> is its existing section name. Both are strings in quotes. To create a separate tab for your features, see <a href="#creating-a-tab">Tabs</a>.</p>
+<p>Use this method to add controls to a built-in tab. <strong>Tab</strong> is the existing tab name and <strong>Section</strong> is its existing section name. Both are strings in quotes. To create a separate tab for your features, see <a href="#creating-a-tab">Tabs</a>. To create boxes or multi-section panels, see <a href="#sections">Sections</a>.</p>
 <p>For example, this puts a control in Movement.</p>
 <pre><code class="language-lua">local movement = plugin:Section(&quot;Misc&quot;, &quot;Movement&quot;)
 
@@ -368,6 +368,44 @@ options:Button({
 </code></pre>
 <p>This creates two sections: <strong>General</strong> on the left, with a toggle and color picker; and <strong>Options</strong> on the right, with a slider and button. Turning on the toggle or clicking the button shows a notification.</p>
 </article>
+<article class="docs-chapter" id="sections" data-title="Sections"><h2>Sections</h2>
+<p>A section is a box containing controls. A multi-section shares one box between panels selected by small header tabs, like <strong>Camera / Viewmodel</strong>.</p>
+<div class="docs-table"><table><thead><tr><th>Setting</th><th>Where it appears</th></tr></thead><tbody>
+<tr><td><code>Side = "left"</code> or <code>"right"</code></td><td>A section in your own main tab. Defaults to left.</td></tr>
+<tr><td><code>After = "Server"</code></td><td>A separate section below Server, in the same column.</td></tr>
+<tr><td><code>TabAfter = "Viewmodel"</code></td><td>A panel after Viewmodel in its existing multi-section box.</td></tr>
+</tbody></table></div>
+<h3>Sections in your own tab</h3>
+<pre><code class="language-lua">local plugin = ...
+local tab = plugin:Tab(&quot;My Tools&quot;)
+local general = tab:Section(&quot;General&quot;, {Side = &quot;left&quot;})
+local options = tab:Section(&quot;Options&quot;, {Side = &quot;right&quot;})
+
+general:Toggle({Name = &quot;My Toggle&quot;, Flag = &quot;general_toggle&quot;, Default = false})
+options:Slider({Name = &quot;Amount&quot;, Flag = &quot;amount&quot;, Min = 0, Max = 100, Default = 50})
+</code></pre>
+<p>This places General on the left and Options on the right. Sections on the same side stack underneath each other and scroll when their controls need more room.</p>
+<h3>A separate section in an existing tab</h3>
+<pre><code class="language-lua">local plugin = ...
+local section = plugin:Section(&quot;Misc&quot;, &quot;My Section&quot;, {After = &quot;Server&quot;})
+
+section:Toggle({Name = &quot;My Toggle&quot;, Flag = &quot;section_toggle&quot;, Default = false})
+</code></pre>
+<p>This creates My Section below the box containing Server. <code>After</code> uses an existing section as the position anchor, so you do not need to enter coordinates.</p>
+<h3>Multi-sections</h3>
+<pre><code class="language-lua">local plugin = ...
+local panel = plugin:Section(&quot;Visuals&quot;, &quot;My Visuals&quot;, {TabAfter = &quot;Viewmodel&quot;})
+
+panel:Toggle({Name = &quot;My Toggle&quot;, Flag = &quot;panel_toggle&quot;, Default = false})
+</code></pre>
+<p>This changes the existing header to <strong>Camera / Viewmodel / My Visuals</strong>. Click My Visuals to see its controls inside that same box. It does not create another main tab or a separate section underneath.</p>
+<p><code>TabAfter</code> must name a panel that is already in a multi-section. The current API joins existing groups; it does not expose a standalone <code>MultiSection</code> constructor for starting a new group.</p>
+<h3>Using the existing panels</h3>
+<pre><code class="language-lua">local plugin = ...
+local camera = plugin:Section(&quot;Visuals&quot;, &quot;Camera&quot;)
+local viewmodel = plugin:Section(&quot;Visuals&quot;, &quot;Viewmodel&quot;)
+</code></pre>
+<p>Add controls to <code>camera</code> or <code>viewmodel</code> to place them in those existing panels. Use a new section name when you want to create a separate box or panel; an existing name adds controls to that section instead. See <a href="#choosing-a-section">Choosing a section</a> to find exact section names.</p></article>
 <article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
 <p>This example adds a toggle and color picker in <strong>Misc &gt; Server</strong>.</p>
 <pre><code class="language-lua">local plugin = ...
