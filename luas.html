@@ -39,7 +39,7 @@
           <input id="docs-search" type="search" placeholder="Search documentation" autocomplete="off" />
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
+        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#creating-a-tab" data-doc-link>Creating your own tab</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#keybinds" data-doc-link>Keybinds</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
         <p class="docs-no-results" hidden role="status">No matching pages. Try a different search.</p>
       </div>
     </aside>
@@ -69,10 +69,58 @@ server:Toggle({
 </code></pre>
 <p>Execute the file from <strong>Settings &gt; Lua</strong>. Open <strong>Misc &gt; Server</strong> to find <strong>My Toggle</strong>. Click it to show a notification. Unload the file to remove it.</p>
 <p><code>local plugin = ...</code> gets the tools Aurahook gives your file. <code>Section("Misc", "Server")</code> chooses the tab and section where your controls appear. <code>Callback</code> is the code that runs when the value changes. A toggle passes <code>true</code> when it is on and <code>false</code> when it is off.</p>
-<p>Value callbacks also run once when your file finishes loading. That applies the starting value to your code.</p></article>
+<p>Control value callbacks also run once when your file finishes loading. That applies the starting value to your code. <a href="#keybinds">Keybind active-state callbacks</a> run when their state changes.</p></article>
+<article class="docs-chapter" id="creating-a-tab" data-title="Creating your own tab"><h2>Creating your own tab</h2>
+<p>Want your features in their own tab? Call <code>plugin:Tab("My Tools")</code>. The tab appears in the main row beside Legit, Rage, Visuals, Misc, and Settings.</p>
+<p>Create a new <code>.lua</code> file inside <code>aurahook/luas</code>, paste this example, and execute it from <strong>Settings &gt; Lua</strong>. Then click <strong>My Tools</strong>.</p>
+<pre><code class="language-lua">local plugin = ...
+local tab = plugin:Tab(&quot;My Tools&quot;)
+local general = tab:Section(&quot;General&quot;, {Side = &quot;left&quot;})
+local options = tab:Section(&quot;Options&quot;, {Side = &quot;right&quot;})
+
+general:Toggle({
+    Name = &quot;My Toggle&quot;,
+    Flag = &quot;my_toggle&quot;,
+    Default = false,
+    Callback = function(enabled)
+        if enabled then plugin:Notify(&quot;My toggle works!&quot;) end
+    end,
+}):Colorpicker({
+    Default = Color3.fromRGB(242, 152, 246),
+})
+
+options:Slider({
+    Name = &quot;Amount&quot;,
+    Flag = &quot;amount&quot;,
+    Min = 0,
+    Max = 100,
+    Default = 50,
+})
+
+options:Button({
+    Name = &quot;Test button&quot;,
+    Callback = function()
+        plugin:Notify(&quot;My custom tab is working!&quot;)
+    end,
+})
+</code></pre>
+<p>This creates two sections: <strong>General</strong> on the left, with a toggle and color picker; and <strong>Options</strong> on the right, with a slider and button. Turning on the toggle or clicking the button shows a notification.</p>
+<h3>Tabs and sections</h3>
+<div class="docs-table"><table><thead><tr><th>Code</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>plugin:Tab("My Tools")</code></td><td>Creates your main tab and returns the tab object. Calling it again in the same Lua with the same name returns that tab.</td></tr>
+<tr><td><code>tab:Section("General")</code></td><td>Adds a section on the left. Left is the default side.</td></tr>
+<tr><td><code>tab:Section("Options", {Side = "right"})</code></td><td>Adds a section on the right. Use <code>"left"</code> to choose the left side explicitly.</td></tr>
+</tbody></table></div>
+<p>You can add more sections on either side. Sections on the same side stack underneath each other. They expand into available space and become scrollable when there are too many controls to fit.</p>
+<p>Use the same <a href="#toggle">toggles</a>, <a href="#slider">sliders</a>, <a href="#dropdown">dropdowns</a>, <a href="#button">buttons</a>, textboxes, <a href="#color-pickers">color pickers</a>, keybinds, and <a href="#foldout-arrows">foldout arrows</a> as you would in an existing section. Their flags participate in configs while the Lua is loaded.</p>
+<h3>Loading and unloading</h3>
+<p>Create your tabs, sections, and controls at the top level while the Lua first loads. Keep those calls outside button callbacks, background tasks, and event connections.</p>
+<p>Each custom tab belongs to the Lua that created it. Choose a unique name: built-in tabs and tabs created by another Lua cannot be replaced. To add a control to a built-in tab, use <a href="#choosing-a-section"><code>plugin:Section</code></a>.</p>
+<p>Unloading removes the Lua's tabs and controls automatically. Executing the file again replaces its old tabs. Load the Lua before loading a config that contains its values.</p>
+<p>If <code>plugin:Tab</code> is missing, reload an Aurahook build with the updated Lua API before running this example.</p></article>
 <article class="docs-chapter" id="choosing-a-section" data-title="Choosing a section"><h2>Choosing a section</h2><pre><code class="language-lua">local section = plugin:Section(&quot;Tab&quot;, &quot;Section&quot;)
 </code></pre>
-<p><strong>Tab</strong> is the existing tab name. <strong>Section</strong> is the existing section name. Both are strings in quotes.</p>
+<p>Use this method to add controls to a built-in tab. <strong>Tab</strong> is the existing tab name and <strong>Section</strong> is its existing section name. Both are strings in quotes. To create a separate tab for your features, see <a href="#creating-a-tab">Creating your own tab</a>.</p>
 <p>Common choices include these.</p>
 <div class="docs-table"><table>
 <thead>
@@ -184,6 +232,81 @@ plugin:Notify(table.concat(sections, &quot;, &quot;))
 </tbody>
 </table></div>
 <p>A toggle only provides the switch. Put the behavior you want inside its Callback, or use its value in a tracked event as shown later.</p></article>
+<article class="docs-chapter" id="keybinds" data-title="Keybinds"><h2>Keybinds</h2>
+<p>Add a keybind beside a toggle with <code>toggle:Keybind({...})</code>. This works in existing sections and in sections inside <a href="#creating-a-tab">your own tabs</a>.</p>
+<p>The checkbox and the bind are two separate states. The checkbox says whether you want the feature enabled; the bind says whether its key mode is active. A bind's callback reports its own state. Combine both states in your Lua to make the checkbox an on/off switch for the feature.</p>
+<h3>A complete example</h3>
+<p>Save this as a Lua, load it through <strong>Settings &gt; Lua</strong>, and open <strong>Misc &gt; Server</strong>. Leave <strong>My Feature</strong> checked, close the menu, then hold <strong>F</strong>. A notification appears when the feature becomes active or inactive. Unchecking the feature turns it off even if the bind is still active.</p>
+<pre><code class="language-lua">local plugin = ...
+local section = plugin:Section(&quot;Misc&quot;, &quot;Server&quot;)
+local toggleEnabled = false
+local bindActive = false
+local featureActive = false
+
+local function updateFeature()
+    local active = toggleEnabled and bindActive
+    if active == featureActive then return end
+    featureActive = active
+
+    if active then
+        plugin:Notify(&quot;My feature is active&quot;)
+    else
+        plugin:Notify(&quot;My feature is inactive&quot;)
+    end
+end
+
+local feature = section:Toggle({
+    Name = &quot;My Feature&quot;,
+    Flag = &quot;my_feature&quot;,
+    Default = true,
+    Callback = function(enabled)
+        toggleEnabled = enabled
+        updateFeature()
+    end,
+})
+
+feature:Keybind({
+    Name = &quot;My Feature&quot;,
+    Default = Enum.KeyCode.F,
+    Mode = &quot;Hold&quot;,
+    Callback = function(active)
+        bindActive = active
+        updateFeature()
+    end,
+})
+</code></pre>
+<p>Replace the notifications in <code>updateFeature</code> with your feature's start/stop behavior. Keep the state comparison so that behavior runs only when the combined state changes.</p>
+<h3>Keybind settings</h3>
+<div class="docs-table"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>Name</code></td><td>Optional label used in the keybind list. Defaults to the toggle's name.</td></tr>
+<tr><td><code>Default</code></td><td>The starting key, such as <code>Enum.KeyCode.F</code>, or mouse button, such as <code>Enum.UserInputType.MouseButton2</code>. Omit it or use <code>Enum.KeyCode.Unknown</code> to start unbound.</td></tr>
+<tr><td><code>Mode</code></td><td>Use <code>"Hold"</code>, <code>"Toggle"</code>, or <code>"Always"</code>. Defaults to <code>"Hold"</code>.</td></tr>
+<tr><td><code>Callback</code></td><td>Receives <code>true</code> or <code>false</code> when the bind's active state changes. This callback is separate from the checkbox's callback.</td></tr>
+<tr><td><code>Flag</code></td><td>Optional runtime flag for the bind's active state. Usually you can omit it. If you use it, choose a unique name across your Luas; this keybind flag is not automatically prefixed with the filename.</td></tr>
+</tbody></table></div>
+<h3>Modes</h3>
+<div class="docs-table"><table><thead><tr><th>Mode</th><th>When the bind is active</th></tr></thead><tbody>
+<tr><td><code>"Hold"</code></td><td>While the assigned key or mouse button is held. Releasing it makes the bind inactive.</td></tr>
+<tr><td><code>"Toggle"</code></td><td>Press once to activate, then press again to deactivate.</td></tr>
+<tr><td><code>"Always"</code></td><td>No key press is needed. Its active state follows the main checkbox.</td></tr>
+</tbody></table></div>
+<p>Use the exact mode spelling shown above. Keybind callbacks run when state changes, not once per frame. Do not rely on an initial <code>false</code> callback: initialize your state variables as the example does.</p>
+<h3>Changing the key in the menu</h3>
+<p>Left-click the key box beside the toggle, then press the key or mouse button you want to use. Right-click the box to open its mode menu. The selected key and mode are saved with the parent control in normal configs while the Lua is loaded.</p>
+<h3>Features that keep running</h3>
+<p>For a feature that needs an update every frame, put this after the complete example. The <code>featureActive</code> variable already combines the checkbox and bind. Aurahook disconnects this tracked connection when you unload the Lua.</p>
+<pre><code class="language-lua">plugin:Connect(game:GetService(&quot;RunService&quot;).Heartbeat, function(deltaTime)
+    if not featureActive then return end
+
+    -- Put code that needs to keep running here.
+end)
+</code></pre>
+<h3>Important details</h3>
+<ul><li>Create the toggle and attach its keybind while your Lua first loads, before it returns. Do not create controls from the keybind's callback.</li>
+<li>Attach the bind to a toggle. There is no standalone <code>section:Keybind</code> method in this API.</li>
+<li>A toggle has one extra-control slot: attach either a keybind or color pickers to it. Attaching both replaces the earlier extra control. Put your color picker on a separate toggle when you need both.</li>
+<li><code>feature:Keybind</code> returns the original toggle. <code>feature:SetValue(true)</code> changes its checkbox; it does not change the assigned key. Rebind through the menu.</li>
+<li>Unloading removes the Lua's controls and bind callbacks. Use <a href="#unload-cleanup">OnUnload</a> to restore any game properties or objects your feature changes.</li></ul></article>
 <article class="docs-chapter" id="slider" data-title="Slider"><h2>Slider</h2><p>Adds a number slider.</p>
 <pre><code class="language-lua">section:Slider({
     Name = &quot;Amount&quot;,
@@ -301,7 +424,7 @@ plugin:Notify(table.concat(sections, &quot;, &quot;))
 })
 </code></pre>
 <p><strong>Name</strong> is the text on the button. <strong>Callback</strong> is the function to run. Button callbacks run when clicked.</p></article>
-<article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
+<article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>For a keyboard or mouse bind beside a toggle, see <a href="#keybinds">Keybinds</a>. A toggle can have a keybind or color pickers in its extra-control slot, so use separate toggles if you need both.</p><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
 <p>This complete example adds a toggle and color picker in <strong>Misc &gt; Server</strong>. Turn the toggle on, click its color swatch, choose a color, and press <strong>Apply</strong> to see a notification.</p>
 <pre><code class="language-lua">local plugin = ...
 local server = plugin:Section(&quot;Misc&quot;, &quot;Server&quot;)
@@ -478,7 +601,7 @@ end)
 end)
 </code></pre>
 <p>Keep ongoing loops inside Spawn so the file can finish loading its controls.</p></article>
-<article class="docs-chapter" id="unload-cleanup" data-title="Unload cleanup"><h2>Unload cleanup</h2><p>Aurahook removes the Lua's controls, tracked connections and tracked tasks automatically. Use OnUnload for other work, such as destroying an object you created or restoring a property you changed.</p>
+<article class="docs-chapter" id="unload-cleanup" data-title="Unload cleanup"><h2>Unload cleanup</h2><p>Aurahook removes the Lua's custom tabs, controls, tracked connections and tracked tasks automatically. Use OnUnload for other work, such as destroying an object you created or restoring a property you changed.</p>
 <pre><code class="language-lua">local plugin = ...
 local folder = Instance.new(&quot;Folder&quot;)
 folder.Name = &quot;MyLuaObjects&quot;
@@ -494,7 +617,7 @@ end)
 end
 </code></pre>
 <p>Connections made with a direct <code>signal:Connect</code> and tasks made with direct <code>task.spawn</code> need their own cleanup. The host tracks work started through the plugin methods above.</p></article>
-<article class="docs-chapter" id="flags-and-configs" data-title="Flags and configs"><h2>Flags and configs</h2><p>A Flag is a name used to identify a control's saved value. Choose a different Flag for each control in a file. Aurahook adds the filename to it internally, so separate Lua files can both use a simple name such as <code>enabled</code>.</p>
+<article class="docs-chapter" id="flags-and-configs" data-title="Flags and configs"><h2>Flags and configs</h2><p>A Flag is a name used to identify a control's saved value. Choose a different Flag for each control in a file. Aurahook adds the filename to control flags internally, so separate Lua files can both use a simple name such as <code>enabled</code>. The optional <code>Flag</code> inside <code>:Keybind</code> is a separate runtime state flag; give it a unique name across Luas, or omit it.</p>
 <p>If you leave Flag out, Aurahook uses the control name. Give controls different names when using this shortcut.</p>
 <p>Plugin controls participate in the normal configuration system while their Lua is loaded. Load the Lua before loading a config that contains its values. Autoexec Luas run after the base startup config, so their Default values apply on startup.</p></article>
 <article class="docs-chapter" id="troubleshooting" data-title="Troubleshooting"><h2>Troubleshooting</h2><div class="docs-table"><table>
@@ -516,6 +639,30 @@ end
 <tr>
 <td>Execution Error</td>
 <td>Read the notification. Check the tab and section names first.</td>
+</tr>
+<tr>
+<td>Missing method Tab</td>
+<td>Reload an Aurahook build with the updated Lua API. The running host provides this method; updating only your Lua file does not add it.</td>
+</tr>
+<tr>
+<td>Tab already exists</td>
+<td>Choose a unique custom tab name. Use plugin:Section to add controls to a built-in tab instead.</td>
+</tr>
+<tr>
+<td>Tab belongs to another Lua</td>
+<td>A custom tab is private to the file that created it. Create a separate tab in your Lua.</td>
+</tr>
+<tr>
+<td>Create tabs during plugin initialization</td>
+<td>Create tabs, sections, and controls while the file first loads. Move those calls outside callbacks and background tasks.</td>
+</tr>
+<tr>
+<td>Bind activates while the checkbox is off</td>
+<td>The bind reports its own state. Combine the toggle and bind callbacks as shown in the Keybinds example, then run your feature only when both are true.</td>
+</tr>
+<tr>
+<td>Keybind or color picker disappears</td>
+<td>A toggle has one extra-control slot. Put the keybind and color picker on separate toggles.</td>
 </tr>
 <tr>
 <td>Toggle appears but does nothing</td>
