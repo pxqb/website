@@ -39,7 +39,7 @@
           <input id="docs-search" type="search" placeholder="Search docs" autocomplete="off" />
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#creating-a-tab" data-doc-link>Creating your own tab</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#keybinds" data-doc-link>Keybinds</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
+        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#keybinds" data-doc-link>Keybinds</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#creating-a-tab" data-doc-link>Tabs</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
         <p class="docs-no-results" hidden role="status">No matching pages. Try a different search.</p>
       </div>
     </aside>
@@ -70,57 +70,9 @@ server:Toggle({
 <p>Execute the file from <strong>Settings &gt; Lua</strong>. Open <strong>Misc &gt; Server</strong> to find <strong>My Toggle</strong>. Click it to show a notification. Unload the file to remove it.</p>
 <p><code>local plugin = ...</code> gets the tools Aurahook gives your file. <code>Section("Misc", "Server")</code> chooses the tab and section where your controls appear. <code>Callback</code> is the code that runs when the value changes. A toggle passes <code>true</code> when it is on and <code>false</code> when it is off.</p>
 <p>Control value callbacks also run once when your file finishes loading. That applies the starting value to your code. <a href="#keybinds">Keybind active-state callbacks</a> run when their state changes.</p></article>
-<article class="docs-chapter" id="creating-a-tab" data-title="Creating your own tab"><h2>Creating your own tab</h2>
-<p>Want your features in their own tab? Call <code>plugin:Tab("My Tools")</code>. The tab appears in the main row beside Legit, Rage, Visuals, Misc, and Settings.</p>
-<p>Create a new <code>.lua</code> file inside <code>aurahook/luas</code>, paste this example, and execute it from <strong>Settings &gt; Lua</strong>. Then click <strong>My Tools</strong>.</p>
-<pre><code class="language-lua">local plugin = ...
-local tab = plugin:Tab(&quot;My Tools&quot;)
-local general = tab:Section(&quot;General&quot;, {Side = &quot;left&quot;})
-local options = tab:Section(&quot;Options&quot;, {Side = &quot;right&quot;})
-
-general:Toggle({
-    Name = &quot;My Toggle&quot;,
-    Flag = &quot;my_toggle&quot;,
-    Default = false,
-    Callback = function(enabled)
-        if enabled then plugin:Notify(&quot;My toggle works!&quot;) end
-    end,
-}):Colorpicker({
-    Default = Color3.fromRGB(242, 152, 246),
-})
-
-options:Slider({
-    Name = &quot;Amount&quot;,
-    Flag = &quot;amount&quot;,
-    Min = 0,
-    Max = 100,
-    Default = 50,
-})
-
-options:Button({
-    Name = &quot;Test button&quot;,
-    Callback = function()
-        plugin:Notify(&quot;My custom tab is working!&quot;)
-    end,
-})
-</code></pre>
-<p>This creates two sections: <strong>General</strong> on the left, with a toggle and color picker; and <strong>Options</strong> on the right, with a slider and button. Turning on the toggle or clicking the button shows a notification.</p>
-<h3>Tabs and sections</h3>
-<div class="docs-table"><table><thead><tr><th>Code</th><th>What it does</th></tr></thead><tbody>
-<tr><td><code>plugin:Tab("My Tools")</code></td><td>Creates your main tab and returns the tab object. Calling it again in the same Lua with the same name returns that tab.</td></tr>
-<tr><td><code>tab:Section("General")</code></td><td>Adds a section on the left. Left is the default side.</td></tr>
-<tr><td><code>tab:Section("Options", {Side = "right"})</code></td><td>Adds a section on the right. Use <code>"left"</code> to choose the left side explicitly.</td></tr>
-</tbody></table></div>
-<p>You can add more sections on either side. Sections on the same side stack underneath each other. They expand into available space and become scrollable when there are too many controls to fit.</p>
-<p>Use the same <a href="#toggle">toggles</a>, <a href="#slider">sliders</a>, <a href="#dropdown">dropdowns</a>, <a href="#button">buttons</a>, textboxes, <a href="#color-pickers">color pickers</a>, keybinds, and <a href="#foldout-arrows">foldout arrows</a> as you would in an existing section. Their flags participate in configs while the Lua is loaded.</p>
-<h3>Loading and unloading</h3>
-<p>Create your tabs, sections, and controls at the top level while the Lua first loads. Keep those calls outside button callbacks, background tasks, and event connections.</p>
-<p>Each custom tab belongs to the Lua that created it. Choose a unique name: built-in tabs and tabs created by another Lua cannot be replaced. To add a control to a built-in tab, use <a href="#choosing-a-section"><code>plugin:Section</code></a>.</p>
-<p>Unloading removes the Lua's tabs and controls automatically. Executing the file again replaces its old tabs. Load the Lua before loading a config that contains its values.</p>
-<p>If <code>plugin:Tab</code> is missing, reload an Aurahook build with the updated Lua API before running this example.</p></article>
 <article class="docs-chapter" id="choosing-a-section" data-title="Choosing a section"><h2>Choosing a section</h2><pre><code class="language-lua">local section = plugin:Section(&quot;Tab&quot;, &quot;Section&quot;)
 </code></pre>
-<p>Use this method to add controls to a built-in tab. <strong>Tab</strong> is the existing tab name and <strong>Section</strong> is its existing section name. Both are strings in quotes. To create a separate tab for your features, see <a href="#creating-a-tab">Creating your own tab</a>.</p>
+<p>Use this method to add controls to a built-in tab. <strong>Tab</strong> is the existing tab name and <strong>Section</strong> is its existing section name. Both are strings in quotes. To create a separate tab for your features, see <a href="#creating-a-tab">Tabs</a>.</p>
 <p>Common choices include these.</p>
 <div class="docs-table"><table>
 <thead>
@@ -425,6 +377,49 @@ end)
 })
 </code></pre>
 <p><strong>Name</strong> is the text on the button. <strong>Callback</strong> is the function to run. Button callbacks run when clicked.</p></article>
+<article class="docs-chapter" id="creating-a-tab" data-title="Tabs"><h2>Tabs</h2>
+<h3>Tabs and sections</h3>
+<div class="docs-table"><table><thead><tr><th>Code</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>plugin:Tab("My Tools")</code></td><td>Creates your main tab and returns the tab object. Calling it again in the same Lua with the same name returns that tab.</td></tr>
+<tr><td><code>tab:Section("General")</code></td><td>Adds a section on the left. Left is the default side.</td></tr>
+<tr><td><code>tab:Section("Options", {Side = "right"})</code></td><td>Adds a section on the right. Use <code>"left"</code> to choose the left side explicitly.</td></tr>
+</tbody></table></div>
+<p>You can add sections on either side. Sections on the same side stack underneath each other. They expand into available space and become scrollable when there are too many controls to fit.</p>
+<p>Use the same <a href="#toggle">toggles</a>, <a href="#slider">sliders</a>, <a href="#dropdown">dropdowns</a>, <a href="#button">buttons</a>, textboxes, <a href="#color-pickers">color pickers</a>, keybinds, and <a href="#foldout-arrows">foldout arrows</a> as you would in an existing section. Their flags participate in configs while the Lua is loaded.</p>
+<h3>Example</h3>
+<pre><code class="language-lua">local plugin = ...
+local tab = plugin:Tab(&quot;My Tools&quot;)
+local general = tab:Section(&quot;General&quot;, {Side = &quot;left&quot;})
+local options = tab:Section(&quot;Options&quot;, {Side = &quot;right&quot;})
+
+general:Toggle({
+    Name = &quot;My Toggle&quot;,
+    Flag = &quot;my_toggle&quot;,
+    Default = false,
+    Callback = function(enabled)
+        if enabled then plugin:Notify(&quot;My toggle works!&quot;) end
+    end,
+}):Colorpicker({
+    Default = Color3.fromRGB(242, 152, 246),
+})
+
+options:Slider({
+    Name = &quot;Amount&quot;,
+    Flag = &quot;amount&quot;,
+    Min = 0,
+    Max = 100,
+    Default = 50,
+})
+
+options:Button({
+    Name = &quot;Test button&quot;,
+    Callback = function()
+        plugin:Notify(&quot;My custom tab is working!&quot;)
+    end,
+})
+</code></pre>
+<p>This creates two sections: <strong>General</strong> on the left, with a toggle and color picker; and <strong>Options</strong> on the right, with a slider and button. Turning on the toggle or clicking the button shows a notification.</p>
+</article>
 <article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
 <p>This complete example adds a toggle and color picker in <strong>Misc &gt; Server</strong>. Turn the toggle on, click its color swatch, choose a color, and press <strong>Apply</strong> to see a notification.</p>
 <pre><code class="language-lua">local plugin = ...
