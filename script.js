@@ -1,10 +1,3 @@
-// Normalize explicit index filenames on the published site.
-(function () {
-  if (/^\/(?:media\/|luas\/|terms\/|purchase\/)?index\.html$/.test(location.pathname)) {
-    history.replaceState(history.state, '', location.pathname.slice(0, -'index.html'.length) + location.search + location.hash);
-  }
-})();
-
 // aurahook v2 — shared behaviour: nav state, scroll reveals, payment dialog.
 
 (function () {
@@ -111,13 +104,20 @@
     return;
   }
 
+  var revealOwners = new WeakMap();
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
+      revealOwners.get(entry.target).classList.add('is-visible');
       observer.unobserve(entry.target);
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
 
-  targets.forEach(function (el) { observer.observe(el); });
+  targets.forEach(function (el) {
+    var trigger = el.matches('.media-grid.reveal-group') && el.firstElementChild
+      ? el.firstElementChild
+      : el;
+    revealOwners.set(trigger, el);
+    observer.observe(trigger);
+  });
 })();
