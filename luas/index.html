@@ -39,7 +39,7 @@
           <input id="docs-search" type="search" placeholder="Search docs" autocomplete="off" />
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#keybinds" data-doc-link>Keybinds</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#creating-a-tab" data-doc-link>Tabs</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div><div class="docs-nav-group"><p>Reference</p><a href="#flags-and-configs" data-doc-link>Flags and configs</a><a href="#troubleshooting" data-doc-link>Troubleshooting</a></div></nav>
+        <nav class="docs-nav" aria-label="Lua guide"><div class="docs-nav-group"><p>Start here</p><a href="#getting-started" data-doc-link>Getting started</a><a href="#your-first-toggle" data-doc-link>Your first toggle</a><a href="#choosing-a-section" data-doc-link>Choosing a section</a></div><div class="docs-nav-group"><p>UI controls</p><a href="#toggle" data-doc-link>Toggle</a><a href="#keybinds" data-doc-link>Keybinds</a><a href="#slider" data-doc-link>Slider</a><a href="#dropdown" data-doc-link>Dropdown</a><a href="#button" data-doc-link>Button</a><a href="#creating-a-tab" data-doc-link>Tabs</a><a href="#color-pickers" data-doc-link>Color pickers</a><a href="#foldout-arrows" data-doc-link>Foldout arrows</a><a href="#changing-a-control-in-code" data-doc-link>Changing a control in code</a></div><div class="docs-nav-group"><p>Your plugin</p><a href="#notifications" data-doc-link>Notifications</a><a href="#connections" data-doc-link>Connections</a><a href="#background-tasks" data-doc-link>Background tasks</a><a href="#unload-cleanup" data-doc-link>Unload cleanup</a></div></nav>
         <p class="docs-no-results" hidden role="status">No matching pages. Try a different search.</p>
       </div>
     </aside>
@@ -420,7 +420,7 @@ options:Button({
 <p>This creates two sections: <strong>General</strong> on the left, with a toggle and color picker; and <strong>Options</strong> on the right, with a slider and button. Turning on the toggle or clicking the button shows a notification.</p>
 </article>
 <article class="docs-chapter" id="color-pickers" data-title="Color pickers"><h2>Color pickers</h2><p>Call <code>toggle:Colorpicker({...})</code> to add a clickable color swatch beside a toggle. The spelling is <code>Colorpicker</code>, with a lowercase <strong>p</strong>. Create it while your Lua first loads.</p>
-<p>This complete example adds a toggle and color picker in <strong>Misc &gt; Server</strong>. Turn the toggle on, click its color swatch, choose a color, and press <strong>Apply</strong> to see a notification.</p>
+<p>This example adds a toggle and color picker in <strong>Misc &gt; Server</strong>.</p>
 <pre><code class="language-lua">local plugin = ...
 local server = plugin:Section(&quot;Misc&quot;, &quot;Server&quot;)
 local enabled = false
@@ -612,67 +612,6 @@ end)
 end
 </code></pre>
 <p>Connections made with a direct <code>signal:Connect</code> and tasks made with direct <code>task.spawn</code> need their own cleanup. The host tracks work started through the plugin methods above.</p></article>
-<article class="docs-chapter" id="flags-and-configs" data-title="Flags and configs"><h2>Flags and configs</h2><p>A Flag is a name used to identify a control's saved value. Choose a different Flag for each control in a file. Aurahook adds the filename to control flags internally, so separate Lua files can both use a simple name such as <code>enabled</code>. The optional <code>Flag</code> inside <code>:Keybind</code> is a separate runtime state flag; give it a unique name across Luas, or omit it.</p>
-<p>If you leave Flag out, Aurahook uses the control name. Give controls different names when using this shortcut.</p>
-<p>Plugin controls participate in the normal configuration system while their Lua is loaded. Load the Lua before loading a config that contains its values. Autoexec Luas run after the base startup config, so their Default values apply on startup.</p></article>
-<article class="docs-chapter" id="troubleshooting" data-title="Troubleshooting"><h2>Troubleshooting</h2><div class="docs-table"><table>
-<thead>
-<tr>
-<th>What you see</th>
-<th>What to check</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>File missing from the list</td>
-<td>Save it directly in aurahook/luas with a .lua extension. Check that it is not named .lua.txt. Clear the search field.</td>
-</tr>
-<tr>
-<td>Compile Error</td>
-<td>The file has a Lua syntax error. Read the notification for the line number.</td>
-</tr>
-<tr>
-<td>Execution Error</td>
-<td>Read the notification. Check the tab and section names first.</td>
-</tr>
-<tr>
-<td>Missing method Tab</td>
-<td>Reload an Aurahook build with the updated Lua API. The running host provides this method; updating only your Lua file does not add it.</td>
-</tr>
-<tr>
-<td>Tab already exists</td>
-<td>Choose a unique custom tab name. Use plugin:Section to add controls to a built-in tab instead.</td>
-</tr>
-<tr>
-<td>Tab belongs to another Lua</td>
-<td>A custom tab is private to the file that created it. Create a separate tab in your Lua.</td>
-</tr>
-<tr>
-<td>Create tabs during plugin initialization</td>
-<td>Create tabs, sections, and controls while the file first loads. Move those calls outside callbacks and background tasks.</td>
-</tr>
-<tr>
-<td>Bind activates while the checkbox is off</td>
-<td>The bind reports its own state. Combine the toggle and bind callbacks as shown in the Keybinds example, then run your feature only when both are true.</td>
-</tr>
-<tr>
-<td>Keybind or color picker disappears</td>
-<td>A toggle has one extra-control slot. Put the keybind and color picker on separate toggles.</td>
-</tr>
-<tr>
-<td>Toggle appears but does nothing</td>
-<td>Add the feature code inside Callback or use the value in a tracked event.</td>
-</tr>
-<tr>
-<td>Control missing</td>
-<td>Open its parent tab and section. Expand its parent toggle&#x27;s arrow if it belongs to a foldout. Scroll inside a section that already contains many controls.</td>
-</tr>
-<tr>
-<td>Old code still runs</td>
-<td>Unload the file, save the edited source, and execute it again.</td>
-</tr>
-</tbody>
-</table></div></article>
 <nav class="docs-pagination" aria-label="Documentation pages" hidden>
         <a class="docs-previous" href="#getting-started"><span>Previous</span><strong></strong></a>
         <a class="docs-next" href="#your-first-toggle"><span>Next</span><strong></strong></a>
