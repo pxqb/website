@@ -14,7 +14,7 @@ if e:find("volt")or e:find("synapse")or e:find("lucid")then
  f,a=run_on_actor,getactors()
 elseif e:find("lynx")then
  f,a=run_on_actor,getdeletedactors()
-elseif e:find("velocity")or e:find("potassium")or e:find("real")or e:find("nexomia")or e:find("wave")then
+elseif e:find("velocity")or e:find("potassium")or e:find("real")or e:find("nexomia")or e:find("wave")or e:find("relapse")then
  f,a=run_on_thread,getactorthreads()
 end
 if not f then
