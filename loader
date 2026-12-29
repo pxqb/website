@@ -1,7 +1,8 @@
 local s={
 [113491250]="https://luaprot.net/api/v3/loaders/get/28813043188777521677",
 [2862098693]="https://luaprot.net/api/v3/loaders/get/22954538689948047848",
-[111958650]="https://luaprot.net/api/v3/loaders/get/29865368798670716441"
+[111958650]="https://luaprot.net/api/v3/loaders/get/29865368798670716441",
+[3747388906]="https://luaprot.net/api/v3/loaders/get/30958262850409334334"
 }
 local id=game.GameId
 local u=s[id]
